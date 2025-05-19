@@ -70,27 +70,27 @@
     <RelativeLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="@dimen/button_height"
 
         android:layout_alignParentBottom="true">
 
         <ImageView
             android:id="@+id/closeButton"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:padding="10dp"
-            android:layout_marginStart="10dp"
+            android:layout_width="@dimen/button_height"
+            android:layout_height="@dimen/button_height"
+            android:padding="@dimen/button_margin"
+            android:layout_marginStart="@dimen/button_margin"
             android:layout_centerVertical="true"
             android:src="@drawable/ic_action_cancel"/>
 
         <ImageView
             android:id="@+id/confirmButton"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="@dimen/button_height"
+            android:layout_height="@dimen/button_height"
             android:src="@drawable/ic_done"
-            android:padding="10dp"
+            android:padding="@dimen/button_margin"
             android:layout_centerVertical="true"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/button_margin"
             android:layout_alignParentEnd="true"/>
     </RelativeLayout>
 
@@ -107,7 +107,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_margin="@dimen/scanPadding" />
+            android:layout_marginBottom="@dimen/bottom_margin" />
     </FrameLayout>
 
 
