@@ -41,6 +41,7 @@ public class ScanFragment extends Fragment {
     private ProgressDialogFragment progressDialogFragment;
     private IScanner scanner;
     private Bitmap original;
+    private boolean autoCrop;
 
     @Override
     public void onAttach(Activity activity) {
@@ -63,6 +64,7 @@ public class ScanFragment extends Fragment {
     }
 
     private void init() {
+        autoCrop = getArguments().getBoolean(ScanConstants.AUTO_CROP);
         sourceImageView = (ImageView) view.findViewById(R.id.sourceImageView);
         scanButton = (Button) view.findViewById(R.id.scanButton);
         scanButton.setOnClickListener(new ScanButtonClickListener());
@@ -150,7 +152,8 @@ public class ScanFragment extends Fragment {
 
     private Map<Integer, PointF> orderedValidEdgePoints(Bitmap tempBitmap, List<PointF> pointFs) {
         Map<Integer, PointF> orderedPoints = polygonView.getOrderedPoints(pointFs);
-        if (!polygonView.isValidShape(orderedPoints)) {
+        Log.d("ScanLibraryUtils", "orderedValidEdgePoints, isValidShape: " + polygonView.isValidShape(orderedPoints) + ", autoCrop: " + autoCrop);
+        if (!polygonView.isValidShape(orderedPoints) || !autoCrop) {
             orderedPoints = getOutlinePoints(tempBitmap);
         }
         return orderedPoints;

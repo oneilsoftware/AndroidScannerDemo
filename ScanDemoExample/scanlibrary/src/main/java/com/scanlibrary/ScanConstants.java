@@ -16,4 +16,5 @@ public class ScanConstants {
     public final static String SCANNED_RESULT = "scannedResult";
 
     public final static String SELECTED_BITMAP = "selectedBitmap";
+    public final static String AUTO_CROP = "autoCrop";
 }

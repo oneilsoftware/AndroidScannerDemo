@@ -35,11 +35,16 @@ public class ScanActivity extends Activity implements IScanner, ComponentCallbac
         return getIntent().getIntExtra(ScanConstants.OPEN_INTENT_PREFERENCE, 0);
     }
 
+    protected boolean getAutoCrop() {
+        return getIntent().getBooleanExtra(ScanConstants.AUTO_CROP, true);
+    }
+
     @Override
     public void onBitmapSelect(Uri uri) {
         ScanFragment fragment = new ScanFragment();
         Bundle bundle = new Bundle();
         bundle.putParcelable(ScanConstants.SELECTED_BITMAP, uri);
+        bundle.putBoolean(ScanConstants.AUTO_CROP, getAutoCrop());
         fragment.setArguments(bundle);
         android.app.FragmentManager fragmentManager = getFragmentManager();
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
