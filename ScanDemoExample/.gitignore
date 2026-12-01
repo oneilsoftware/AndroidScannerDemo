@@ -3,3 +3,8 @@
 **/*.iml
 local.properties
 **/obj
+/build/
+/tools/
+/scanlibrary/.cxx/
+/scanlibrary/test/
+/scanlibrary/third_party/opencv/

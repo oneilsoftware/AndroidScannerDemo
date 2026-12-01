@@ -1,30 +1,76 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 30
-    buildToolsVersion "29.0.3"
+    namespace 'com.scanlibrary'
+    compileSdk 35
+    ndkVersion '26.1.10909125'
 
     defaultConfig {
-        minSdkVersion 19
-        targetSdkVersion 30
-        versionCode 1
-        versionName "1.0"
-        ndk
-                {
-                    moduleName "Scanner"
-                }
-    }
-    sourceSets.main
-            {
-                jni.srcDirs = []
-                jniLibs.srcDir 'src/main/libs'
+        minSdk 21
+        targetSdk 35
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+                cppFlags '-frtti', '-fexceptions'
             }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/jni/CMakeLists.txt')
+            version '3.31.8'
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+}
+
+def generatedOpenCvNotices = layout.buildDirectory.dir('generated/openCvNotices')
+
+tasks.register('copyOpenCvNotices', Copy) {
+    from('third_party/opencv/LICENSE') {
+        rename { 'LICENSE-opencv.txt' }
+    }
+    from('third_party/opencv/COPYRIGHT') {
+        rename { 'COPYRIGHT-opencv.txt' }
+    }
+    from('third_party/opencv/doc/LICENSE_CHANGE_NOTICE.txt') {
+        rename { 'LICENSE_CHANGE_NOTICE-opencv.txt' }
+    }
+    from('third_party/opencv/3rdparty/cpufeatures/LICENSE') {
+        rename { 'LICENSE-android-cpufeatures.txt' }
+    }
+    from('THIRD_PARTY_NOTICES.md') {
+        rename { 'THIRD_PARTY_NOTICES-scanner.md' }
+    }
+    into(generatedOpenCvNotices.map { it.dir('META-INF') })
+}
+
+android.sourceSets.main.resources.srcDir(generatedOpenCvNotices)
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('copyOpenCvNotices')
 }
 
 dependencies {

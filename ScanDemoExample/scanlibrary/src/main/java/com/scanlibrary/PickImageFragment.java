@@ -132,7 +132,7 @@ public class PickImageFragment extends Fragment {
             Log.d("ScanLibraryUtils", "openCamera: isDirectoryCreated: " + isDirectoryCreated);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 Uri tempFileUri = FileProvider.getUriForFile(getActivity().getApplicationContext(),
-                        "com.oneilsoft.oneilmobile.provider", // As defined in Manifest
+                        getActivity().getPackageName() + ".scanlibrary.provider",
                         file);
                 cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, tempFileUri);
             } else {
